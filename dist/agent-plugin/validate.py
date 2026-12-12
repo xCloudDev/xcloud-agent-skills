@@ -9,7 +9,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent / "xcloud"
 AREAS = (
-    "deploy", "troubleshoot", "performance", "servers", "sites", "wordpress", "ssl", "billing", "account",
+    "deploy", "migrate-lovable", "troubleshoot", "performance", "servers", "sites", "wordpress", "ssl", "billing", "account",
 )
 FORBIDDEN = {
     "client-specific product text": re.compile(r"\b(?:Claude|claude)\b"),

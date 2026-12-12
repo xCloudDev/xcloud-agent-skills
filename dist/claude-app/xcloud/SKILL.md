@@ -34,6 +34,7 @@ Set the token per `reference/auth.md`:
 | The request is about… | Read |
 |---|---|
 | **Deploy**: a GitHub/GitLab URL, Docker Compose app, one-click app, staging from a branch, new WordPress site, failed-deploy recovery, redeploys | `reference/deploy.md` |
+| **Migrate Lovable**: move a live Lovable app and its Lovable Cloud / Supabase database, users, files and domain to xCloud | `reference/migrate-lovable.md` |
 | **Troubleshoot**: a site returning 500/502/503, a critical error, a site that is down or erroring | `reference/troubleshoot.md` |
 | **Performance**: a slow site, high TTFB, "is Redis on", caching for a site, a per-site PHP version | `reference/performance.md` |
 | Servers: buy a server, plans, services, Node/PHP, verified reboots, cron, firewall/fail2ban, sudo users, DNS checks | `reference/servers.md` |

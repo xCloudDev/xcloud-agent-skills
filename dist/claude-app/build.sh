@@ -2,8 +2,8 @@
 # build.sh — generate ONE consolidated claude.ai skill from the Claude Code plugin.
 #
 # claude.ai treats an uploaded zip as a SINGLE skill (one SKILL.md at the root).
-# So instead of nine separate skills we ship one `xcloud` skill whose SKILL.md
-# routes across all nine capability areas, with everything bundled:
+# So instead of ten separate skills we ship one `xcloud` skill whose SKILL.md
+# routes across all ten capability areas, with everything bundled:
 #
 #   xcloud/
 #     SKILL.md                     <- router (dist/claude-app/SKILL.template.md)
@@ -23,7 +23,7 @@ ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 SRC="$ROOT/plugins/xcloud"
 OUT="$ROOT/dist/claude-app"
 SKILL="$OUT/xcloud"
-AREAS=(deploy troubleshoot performance servers sites wordpress ssl billing account)
+AREAS=(deploy migrate-lovable troubleshoot performance servers sites wordpress ssl billing account)
 
 echo "Building consolidated claude.ai skill from $SRC"
 

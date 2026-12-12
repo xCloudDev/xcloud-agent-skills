@@ -24,13 +24,13 @@ function fixture(t) {
   return dir;
 }
 
-test('committed document is current, guide-only, and covers all nine skills once', () => {
+test('committed document is current, guide-only, and covers all ten skills once', () => {
   checkDocument(root);
   const doc = buildDocument(root);
   assert.equal(doc.openapi, '3.1.0');
   assert.deepEqual(doc.paths, {});
   const rows = [...doc.info.description.matchAll(/^\| `xcloud:([^`]+)` \|/gm)].map(match => match[1]);
-  assert.equal(rows.length, 9);
+  assert.equal(rows.length, 10);
   assert.deepEqual(rows.sort(), Object.keys(CAPABILITIES).sort());
 });
 

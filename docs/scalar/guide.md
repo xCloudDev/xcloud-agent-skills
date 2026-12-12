@@ -25,7 +25,7 @@ An existing result may be old or missing. Ask the agent to show its timestamp
 when available. A new scan is a separate operation; a read-only check does not
 implicitly authorize it.
 
-## Nine capabilities
+## Ten capabilities
 
 Describe the outcome you want; the agent selects the relevant capability. The
 areas below include reads and changes; they do not imply that every operation
@@ -123,7 +123,7 @@ clawhub install xcloud
 
 For an existing install, use your client's supported update flow or
 `clawhub update xcloud`; review local modifications before replacing them.
-The package includes the root router, nine capability skills, shared references
+The package includes the root router, ten capability skills, shared references
 and REST wrapper. It does not configure MCP or provide credentials. Connect
 MCP in your client's settings if supported, otherwise use the read-only REST
 fallback described below.
@@ -152,7 +152,7 @@ the granted scopes and team before the first request.
 Import the portable **Agent Plugins** package from
 [GitHub Releases](https://github.com/xCloudDev/xcloud-agent-skills/releases), or
 use [dist/agent-plugin/xcloud](https://github.com/xCloudDev/xcloud-agent-skills/tree/main/dist/agent-plugin/xcloud).
-It includes `plugin.json`, `mcp.json` and nine self-contained skills. For hosts
+It includes `plugin.json`, `mcp.json` and ten self-contained skills. For hosts
 that accept individual skills, keep each skill directory's references and
 wrapper; copying only SKILL.md is insufficient. Import and OAuth support depend
 on the client.

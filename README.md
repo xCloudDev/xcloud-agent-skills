@@ -74,11 +74,12 @@ My last deploy failed. Diagnose it and propose a correction before retrying.
 
 See the [complete Git deployment guide](plugins/xcloud/skills/deploy/reference/git.md).
 
-## Nine capabilities in one package
+## Ten capabilities in one package
 
 | Area | What you can ask for |
 |---|---|
 | **Deploy** | Git deployment and redeployment, repository detection, Docker/Compose, one-click apps, branch staging, new WordPress sites, diagnosis and recovery |
+| **Migrate Lovable** | Move a live Lovable app with its Lovable Cloud / Supabase database, users' logins, files, secrets, sign-in, email and domain; staged first, switched with a rollback |
 | **Troubleshoot** | Evidence-based investigation of errors/outages using status, events, bounded logs, WordPress health and services |
 | **Performance** | Diagnose slow sites from monitoring, cache state, existing PageSpeed results, traffic and PHP version |
 | **Servers** | Inventory, monitoring, disk usage, services, Node/PHP, firewall/fail2ban, cron, site-snapshot listings, reboots and approved server purchases |
@@ -108,7 +109,7 @@ Connect the xCloud MCP server through your client's MCP settings if supported:
 https://app.xcloud.host/mcp
 ```
 
-Otherwise configure the REST fallback below. The ClawHub package contains the root router, nine capability skills, shared references and API wrapper. It does not automatically configure MCP or supply credentials.
+Otherwise configure the REST fallback below. The ClawHub package contains the root router, ten capability skills, shared references and API wrapper. It does not automatically configure MCP or supply credentials.
 
 ### Claude Code
 
@@ -129,7 +130,7 @@ Complete authorization through the client. Skill names include `xcloud:deploy`, 
 
 ### Other compatible agents
 
-Use the portable **Agent Plugins** package from [GitHub Releases](https://github.com/xCloudDev/xcloud-agent-skills/releases), or the source at [`dist/agent-plugin/xcloud`](https://github.com/xCloudDev/xcloud-agent-skills/blob/main/dist/agent-plugin/xcloud). It contains `plugin.json`, `mcp.json` and nine self-contained skills. Import support and OAuth behavior depend on the client; see the [installation guide](https://github.com/xCloudDev/xcloud-agent-skills/blob/main/docs/SKILLS-GUIDE.md).
+Use the portable **Agent Plugins** package from [GitHub Releases](https://github.com/xCloudDev/xcloud-agent-skills/releases), or the source at [`dist/agent-plugin/xcloud`](https://github.com/xCloudDev/xcloud-agent-skills/blob/main/dist/agent-plugin/xcloud). It contains `plugin.json`, `mcp.json` and ten self-contained skills. Import support and OAuth behavior depend on the client; see the [installation guide](https://github.com/xCloudDev/xcloud-agent-skills/blob/main/docs/SKILLS-GUIDE.md).
 
 For hosts that accept individual skills, use the generated directories under `dist/agent-plugin/xcloud/skills/`. They resolve their own `SKILL_ROOT` rather than requiring Claude Code's plugin variable. Do not copy only SKILL.md and omit its references/wrapper.
 

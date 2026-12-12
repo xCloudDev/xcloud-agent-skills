@@ -210,6 +210,7 @@ jobs:
           fi
           echo "== account =="; plugins/xcloud/skills/account/tests/smoke.sh || rc=1
           echo "== deploy =="; plugins/xcloud/skills/deploy/tests/smoke.sh || rc=1
+          echo "== migrate-lovable =="; plugins/xcloud/skills/migrate-lovable/tests/smoke.sh || rc=1
           echo "== billing =="; plugins/xcloud/skills/billing/tests/smoke.sh || rc=1
           if [ -n "${XCLOUD_TEST_WP_SITE_UUID:-}" ]; then
             echo "== wordpress =="; \

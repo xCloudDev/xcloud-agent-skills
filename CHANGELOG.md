@@ -4,6 +4,11 @@ All notable changes to the xCloud Public API skill are documented in this file.
 
 ## [Unreleased]
 
+## [4.7.0] - 2026-12-12
+
+- **New skill: `xcloud:migrate-lovable`.** Moves a live Lovable app and its Lovable Cloud / Supabase backend to the customer's xCloud server: inventory, self-hosted Supabase or plain Postgres, staging, data copy with grants, users' logins and files, keys, Google sign-in and email, the DNS switch with a rollback, and removing Lovable. It reads the old app with the Lovable MCP and builds the new one with the xCloud MCP. Based on M Asif Rahman's [Lovable-to-xCloud skill](https://github.com/Asif2BD/Lovable-to-xCloud-Skill) (MIT), checked against xCloud's code: `/.well-known/` is always served on Docker sites, Docker backups include database volumes, and the one-click Supabase has no Google-provider or OAuth-server settings.
+- `xcloud:deploy` now hands a live Lovable app with data to `xcloud:migrate-lovable`.
+
 ## [4.6.3] - 2026-11-25
 
 - **Verified against xCloud v3.0.4 (master ec8da7609f), covering v3.0.3 and v3.0.4.** The public API now has 338 operations, including notification preferences, team role/member/invitation reads, and Git reconnection. The flat MCP profile has 607 tools for a default full-access token (326 operation tools, 278 dashboard actions and three search tools), including new actions for toggling or deleting a custom Nginx configuration, refreshing Site Security Pro findings and updating notification preferences. A read-only grant lists about 159 operation tools.
