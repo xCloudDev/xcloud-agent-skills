@@ -2,8 +2,8 @@
 # build.sh — generate ONE consolidated claude.ai skill from the Claude Code plugin.
 #
 # claude.ai treats an uploaded zip as a SINGLE skill (one SKILL.md at the root).
-# So instead of nine separate skills we ship one `xcloud` skill whose SKILL.md
-# routes across all nine capability areas, with everything bundled:
+# So instead of eleven separate skills we ship one `xcloud` skill whose SKILL.md
+# routes across all eleven capability areas, with everything bundled:
 #
 #   xcloud/
 #     SKILL.md                     <- router (dist/claude-app/SKILL.template.md)
@@ -23,7 +23,7 @@ ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 SRC="$ROOT/plugins/xcloud"
 OUT="$ROOT/dist/claude-app"
 SKILL="$OUT/xcloud"
-AREAS=(deploy troubleshoot performance servers sites wordpress ssl billing account)
+AREAS=(deploy migrate-lovable migrate-replit troubleshoot performance servers sites wordpress ssl billing account)
 
 echo "Building consolidated claude.ai skill from $SRC"
 
@@ -31,7 +31,7 @@ echo "Building consolidated claude.ai skill from $SRC"
 rm -rf "$OUT"/xcloud-* "$SKILL" "$OUT"/*.zip 2>/dev/null || true
 mkdir -p "$SKILL/scripts" "$SKILL/reference"
 
-strip_pluginroot='s#"${CLAUDE_PLUGIN_ROOT}"/##g; s#${CLAUDE_PLUGIN_ROOT}/##g'
+strip_pluginroot='s#${CLAUDE_PLUGIN_ROOT}/skills/[a-z-]*/scripts/#scripts/#g; s#"${CLAUDE_PLUGIN_ROOT}"/##g; s#${CLAUDE_PLUGIN_ROOT}/##g'
 drop_frontmatter='BEGIN{fm=0} NR==1 && $0=="---"{fm=1; next} fm==1 && $0=="---"{fm=0; next} fm==0{print}'
 
 # shared layer — strip ${CLAUDE_PLUGIN_ROOT}/ to skill-relative paths
@@ -64,6 +64,13 @@ for area in "${AREAS[@]}"; do
       base="$(basename "$f")"
       sed "$strip_pluginroot" "$f" | sed "${rename_sed[@]}" \
         > "$SKILL/reference/${area}-${base}"
+    done
+  fi
+
+  # A skill's own helper scripts go beside the shared wrapper, unchanged.
+  if compgen -G "$SRC/skills/$area/scripts/*" >/dev/null; then
+    for f in "$SRC/skills/$area/scripts/"*; do
+      cp -p "$f" "$SKILL/scripts/$(basename "$f")"
     done
   fi
 

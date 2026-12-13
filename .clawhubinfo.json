@@ -1,8 +1,8 @@
 {
   "name": "xcloud",
-  "version": "4.6.3",
+  "version": "4.7.0",
   "display_name": "xCloud Agent Skills",
-  "description": "Deploy Git repositories, diagnose broken or slow sites, and manage xCloud hosting with nine capability skills. MCP-first with a technically GET-only REST fallback.",
+  "description": "Deploy Git repositories, diagnose broken or slow sites, and manage xCloud hosting with eleven capability skills, including moving a live Lovable or Replit app and its database. MCP-first with a technically GET-only REST fallback.",
   "long_description": "The xCloud agent skills let any AI agent (Claude Code and others) operate xCloud in plain language and finish the job: paste a GitHub URL and say deploy — the agent detects the app, previews the site with a dry run, asks once, provisions, polls, checks the live URL, and diagnoses and retries a failed deploy on the same site. The same proactive flow covers Docker Compose apps, one-click apps, Git staging environments, new WordPress sites and new servers, alongside day-2 work: SSL, backups, WordPress updates, vulnerability and broken-link scans, billing, mailboxes, incident alerts, and multi-team accounts. v4 is MCP-first: connect the xCloud MCP server (https://app.xcloud.host/mcp — OAuth, one tool per API operation plus two search tools, with per-action confirmation on destructive operations) and the skills use it automatically; agents without MCP fall back to the shared auth + curl layer.",
   "category": "deployment",
   "subcategories": [
@@ -24,7 +24,11 @@
     "agents",
     "automation",
     "claude-code",
-    "skills"
+    "skills",
+    "lovable",
+    "supabase",
+    "replit",
+    "migration"
   ],
   "author": {
     "name": "xCloudDev",
@@ -196,7 +200,7 @@
     "Deploy any GitHub URL end to end: detect, dry-run preview, one approval, provision, verify, auto-diagnose and retry",
     "Multi-team: one MCP connection or token across the teams you grant",
     "Diagnose a site that errors (500/502, critical error) or is slow from evidence — logs, events, monitoring, cache layers, PageSpeed — with dashboard handoffs for what the API cannot switch",
-    "Nine capability skills: deploy, troubleshoot, performance, servers, sites, wordpress, ssl, billing, account",
+    "Eleven capability skills: deploy, migrate-lovable, migrate-replit, troubleshoot, performance, servers, sites, wordpress, ssl, billing, account",
     "Plain-language operation — the agent routes to the right skill",
     "Provision WordPress and Git-deployed sites (Laravel/Node/PHP); safe site deletion",
     "Shared auth + curl wrapper as the REST fallback, no per-skill duplication",
@@ -213,7 +217,7 @@
     "clawhub-ready",
     "claude-code-plugin",
     "multi-agent",
-    "nine-skills",
+    "eleven-skills",
     "security-hardened",
     "error-recovery",
     "official-xcloud"

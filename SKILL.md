@@ -1,7 +1,7 @@
 ---
 name: xcloud
-description: "Deploy Git repositories, diagnose errors and slow sites, then manage servers, sites, SSL, backups, billing and teams. Nine capability skills; MCP-first with a read-only REST fallback, deployment previews and explicit approval for destructive or paid actions."
-version: 4.6.3
+description: "Deploy Git repositories, diagnose errors and slow sites, then manage servers, sites, SSL, backups, billing and teams. Eleven capability skills; MCP-first with a read-only REST fallback, deployment previews and explicit approval for destructive or paid actions."
+version: 4.7.0
 author: xCloudDev
 license: MIT
 homepage: https://xcloud.host
@@ -32,6 +32,8 @@ For a read-only connection check: “Use xCloud to show my identity, teams, serv
 | Capability | Examples |
 |---|---|
 | Deploy | Public/connected/private Git repositories, Docker Compose/Dockerfile apps, one-click apps, new WordPress sites, branch staging, redeploys and failed-deploy recovery |
+| Migrate Lovable | Move a live Lovable app with its Supabase database, users' logins, files, sign-in and domain, staged first with a rollback |
+| Migrate Replit | Move a live Replit app with its Postgres database, App Storage files, secrets, sign-in and domain, staged first with a rollback |
 | Troubleshoot | Evidence-based diagnosis of errors and outages; bounded logs, events, service health and dashboard handoffs |
 | Performance | Monitoring, cache state, PageSpeed, traffic and PHP diagnosis for slow sites |
 | Servers | Monitoring, services, Node/PHP, firewall/fail2ban, site-snapshot listings, reboots and approved server purchases |
@@ -60,6 +62,8 @@ Read shared files before operations:
 Then load only the relevant capability:
 
 - [Deploy](plugins/xcloud/skills/deploy/SKILL.md)
+- [Migrate Lovable](plugins/xcloud/skills/migrate-lovable/SKILL.md)
+- [Migrate Replit](plugins/xcloud/skills/migrate-replit/SKILL.md)
 - [Troubleshoot](plugins/xcloud/skills/troubleshoot/SKILL.md)
 - [Performance](plugins/xcloud/skills/performance/SKILL.md)
 - [Servers](plugins/xcloud/skills/servers/SKILL.md)

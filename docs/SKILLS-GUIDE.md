@@ -3,13 +3,15 @@
 A step-by-step guide to installing and using the **xCloud Public API skills**
 (plugin `xcloud`) inside Claude Code.
 
-The plugin ships **nine skills**, each owning one capability area of the API.
+The plugin ships **eleven skills**, each owning one capability area of the API.
 You don't call them directly — you describe what you want in plain language and
 Claude picks the right skill automatically.
 
 | Skill | Owns | Typical asks |
 |---|---|---|
 | `xcloud:deploy` | Deploy a Git repo, Docker Compose app, one-click app, Git staging environment or WordPress site end to end; diagnose and retry failed deploys; redeploys | "deploy github.com/acme/shop", "install Uptime Kuma", "my last deploy failed", "deploy latest commit" |
+| `xcloud:migrate-lovable` | Move a live Lovable app and its Lovable Cloud / Supabase backend (database, users' logins, files, secrets, sign-in, email, jobs, domain) to xCloud, staged first with a rollback | "move my Lovable app to xCloud", "leave Lovable and keep my users", "self-host my Lovable Cloud database" |
+| `xcloud:migrate-replit` | Move a live Replit app with its Postgres database, App Storage files, secrets, sign-in and domain, staged first with a rollback | "move my Replit app to xCloud", "leave Replit with my database and files" |
 | `xcloud:troubleshoot` | A site that errors: status, recent events, nginx access and error log, WordPress health, WP_DEBUG, services, temporary shell access | "example.com shows a 500", "my site has a critical error", "why is my site down" |
 | `xcloud:performance` | A slow site: site and server monitoring, cache layers, PageSpeed, traffic, the site's PHP version | "my site is slow", "is Redis on for shop.example.com", "why is TTFB so high" |
 | `xcloud:servers` | Servers: buy a server, services, Node/PHP versions, verified reboots, cron, firewall/fail2ban, sudo users, DNS checks | "reboot server X", "install Redis", "switch Node to 22", "ban this IP" |
@@ -33,13 +35,13 @@ In Claude Code:
 /reload-plugins
 ```
 
-After reload, confirm the nine skills are present:
+After reload, confirm the eleven skills are present:
 
 ```
 /plugin
 ```
 
-You should see `xcloud:deploy`, `xcloud:troubleshoot`, `xcloud:performance`,
+You should see `xcloud:deploy`, `xcloud:migrate-lovable`, `xcloud:migrate-replit`, `xcloud:troubleshoot`, `xcloud:performance`,
 `xcloud:servers`, `xcloud:sites`, `xcloud:wordpress`, `xcloud:ssl`,
 `xcloud:billing`, and `xcloud:account`.
 

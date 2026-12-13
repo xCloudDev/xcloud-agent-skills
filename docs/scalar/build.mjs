@@ -12,6 +12,8 @@ export const CAPABILITIES = {
   sites: 'Site status, approved domain and site PHP changes, backup creation/restores including Docker, WordPress/Git staging, cache purges, access logs, SSH/SFTP, cron and dashboard handoffs',
   ssl: 'Certificate status, HTTPS checks, installation and renewal',
   deploy: 'Supported Git, Docker/Compose and one-click deployments, Git branch staging, WordPress staging, new WordPress sites and failed-deploy diagnosis',
+  'migrate-replit': 'Move a live Replit app with its Postgres database, App Storage files, secrets, sign-in and domain, staged first with a rollback',
+  'migrate-lovable': 'Move a live Lovable app with its Supabase database, users’ logins, files, secrets, sign-in and domain, staged first with a rollback',
   servers: 'Inventory, monitoring, services, Node/PHP versions, firewall/fail2ban, cron, site-snapshot listings and approved reboots or purchases',
   billing: 'Plans, invoices, prices, subscriptions, masked payment methods and approved payments or mailbox/mail-delivery add-ons',
   account: 'Identity, teams, alerts, Git/Cloudflare integrations, WordPress blueprints and API-token guidance',
@@ -67,7 +69,7 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
     }
     if (args[0] === '--check') {
       checkDocument();
-      console.log('Scalar guide is current; plugin/ClawHub versions and all nine capabilities match.');
+      console.log('Scalar guide is current; plugin/ClawHub versions and all eleven capabilities match.');
     } else {
       const outPath = join(HERE, 'xcloud-skills.openapi.json');
       writeFileSync(outPath, renderDocument());

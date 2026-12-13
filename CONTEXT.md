@@ -9,8 +9,8 @@ live in `docs/adr/`.
 ### Skill structure
 
 **Domain skill**:
-A skill owning one *capability* area of the API. There are nine:
-`xcloud:deploy`, `xcloud:troubleshoot`, `xcloud:performance`,
+A skill owning one *capability* area of the API. There are eleven:
+`xcloud:deploy`, `xcloud:migrate-lovable`, `xcloud:migrate-replit`, `xcloud:troubleshoot`, `xcloud:performance`,
 `xcloud:servers`, `xcloud:sites`, `xcloud:wordpress`, `xcloud:ssl`,
 `xcloud:billing`, `xcloud:account`.
 _Avoid_: module, package, sub-skill.

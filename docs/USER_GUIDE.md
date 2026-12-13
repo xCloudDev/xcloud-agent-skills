@@ -12,12 +12,14 @@ Claude does it.
 
 ## What you get
 
-Nine skills, each owning one area. You never name them — Claude picks the right
+Eleven skills, each owning one area. You never name them — Claude picks the right
 one from what you ask.
 
 | If you want to… | Just say something like | Skill |
 |---|---|---|
 | Put an app online: a GitHub URL, Docker app, one-click app, staging, WordPress | "deploy https://github.com/acme/shop" | `xcloud:deploy` |
+| Move a live Lovable app with its database and users to your own server | "move my Lovable app to my xCloud server" | `xcloud:migrate-lovable` |
+| Move a live Replit app with its database and files to your own server | "move my Replit app to my xCloud server" | `xcloud:migrate-replit` |
 | Find out why a site shows a 500 or a critical error | "example.com is throwing 500s" | `xcloud:troubleshoot` |
 | Find out why a site is slow, and whether its cache is on | "why is shop.example.com so slow?" | `xcloud:performance` |
 | Manage servers, PHP/Node, services, firewall, buy a server | "reboot my Hermes server" | `xcloud:servers` |
