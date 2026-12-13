@@ -9,7 +9,7 @@ description: Move a live app built on Replit (its code, Postgres database, App S
 
 
 Owns moving a **running Replit app and its data** to xCloud without losing
-users. Written from a real move (AutoSign.ai, November 2026) by M Asif Rahman
+users. Written from a real move of a production app (November 2026) by M Asif Rahman
 ([original skill](https://github.com/Asif2BD/Replit-to-xCloud-Migration-Skill),
 MIT). Read the shared layer first for auth, conventions, and the MCP rules:
 
@@ -127,7 +127,7 @@ Checklist: `reference/inventory.md`.
 
 **Check:** a written inventory, saved as `MIGRATION.md` on the migration branch
 with no secret values. Counting first can turn a data migration into a fresh
-start: AutoSign.ai's production held almost nothing.
+start: in one real move, production held almost nothing.
 
 ## Phase 2: Choose the setup (owner decides)
 

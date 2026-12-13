@@ -30,7 +30,7 @@ Whichever you pick:
 - Don't make anything public that was private on Replit.
 - Direct browser uploads to signed URLs may not have an equivalent on a local volume; route uploads through the app.
 
-AutoSign.ai used option 1: a `local` storage provider selected by an environment setting, with the original GCS-style path layout and access metadata kept, and Replit's sidecar still the default when the setting is unset.
+One real move used option 1: a `local` storage provider selected by an environment setting, with the original GCS-style path layout and access metadata kept, and Replit's sidecar still the default when the setting is unset.
 
 ## Sign-in addresses
 
