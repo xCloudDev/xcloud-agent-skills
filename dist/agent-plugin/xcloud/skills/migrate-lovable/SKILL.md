@@ -44,7 +44,7 @@ startup banner, once.
 |---|---|
 | Lovable MCP tools, read-only inventory queries, the xCloud operations per phase, manual steps | `references/domain/mcp-map.md` |
 | Self-hosted Supabase or plain Postgres: what each keeps and costs | `references/domain/database-paths.md` |
-| Export, restore, grants, users, files, sequences, jobs, delta | `references/domain/data-copy.md` |
+| Export, restore, grants, users, files, sequences, jobs, final copy | `references/domain/data-copy.md` |
 | The DNS switch and rollback | `references/domain/cutover-checklist.md` |
 | What breaks on the Lovable side, the xCloud side and in the database | `references/domain/gotchas.md` |
 
@@ -221,7 +221,10 @@ test payment; webhooks; one run of each job.
 Checklist: `references/domain/cutover-checklist.md`.
 
 1. Write down every current DNS record: that is the rollback.
-2. Pause writes if possible; copy rows created after the export.
+2. Pause writes and take a **final full** database export and file copy during
+   the pause (Lovable allows about one export a day, so plan it), replace the
+   staged data with it, and compare counts again. Copying only rows created
+   since the first export misses updates and deletions.
 3. Move the app domain and `www` to the xCloud sites (`sites.domain.update`;
    with Cloudflare connected, xCloud writes the records and certificate), then
    `sites.dnsCheck` / `servers.dns.check` and the SSL check (the `ssl` skill).

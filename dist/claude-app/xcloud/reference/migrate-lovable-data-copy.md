@@ -13,6 +13,6 @@
 7. **Sequences:** after inserts, reset sequences to `max(id)`.
 8. **Scheduled jobs:** recreate them, paused, pointing at the new URLs.
 9. **After numbers:** same queries on the new database. Every count must match, or the difference must be explained (for example, logs you chose to leave).
-10. **Delta at cutover:** copy rows created after the export time from Lovable (SELECT through Lovable's SQL tool for small deltas, or a second export).
+10. **Final copy at cutover:** pause writes, take a final full export and file copy during the pause, and restore it over the staged copy (drop and recreate the database, files into an empty folder), then compare counts and a sample of recently changed records. Rows created since the first export are not enough: updates and deletions would be lost. Lovable allows about one export a day, so book the final one for the switch.
 
 Never run a restore against the live Lovable database or the only copy of the data.

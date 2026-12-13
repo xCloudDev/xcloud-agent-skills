@@ -8,8 +8,8 @@ Before (owner's yes for the whole switch):
 - [ ] Owner knows users sign in once more
 
 Switch:
-- [ ] Short write freeze (or accept a small delta)
-- [ ] Delta rows copied; counts match again
+- [ ] Writes paused on Lovable
+- [ ] Final full export and file copy restored over the staged data; counts and recently changed records match
 - [ ] Domain and `www` point at the xCloud sites (`sites.domain.update`; with Cloudflare connected, xCloud writes the records), DNS checked (`sites.dnsCheck`)
 - [ ] SSL issued; `www` redirects to the main domain
 - [ ] Payment webhooks, OAuth redirect URLs and bot webhooks point at the new addresses
