@@ -2,7 +2,7 @@
 # replit-scan.sh: list the Replit-only pieces in a code repository before a move to xCloud.
 #
 #   bash replit-scan.sh [REPO_DIR]        report, exit 0
-#   bash replit-scan.sh --strict REPO     exit 1 if anything is found (for CI on the migration branch)
+#   bash replit-scan.sh --strict REPO     exit 1 if anything is found (for CI once the Replit fallback is removed)
 #
 # Read-only. Prints file:line for each finding, grouped by what it needs (see
 # references/replit-replacements.md). Prints only the matched name or address, never the

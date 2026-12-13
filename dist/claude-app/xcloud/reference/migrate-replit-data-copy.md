@@ -39,8 +39,19 @@ docker compose exec -T postgres pg_restore --no-owner --no-privileges --exit-on-
   -U "$POSTGRES_USER" -d "$POSTGRES_DB" < app.dump
 ```
 
+On the native path (xCloud's managed PostgreSQL), stop the app first (`pm2 stop all` as the site user), empty the site's database, and restore inside the PostgreSQL container as the superuser **with the site's role**, so the tables stay owned by the app:
+
+```bash
+docker cp app.dump <postgresql container>:/tmp/app.dump
+docker exec <postgresql container> pg_restore -U postgres --no-owner --no-privileges \
+  --role=<site database role> --exit-on-error -d <site database> /tmp/app.dump </dev/null
+docker exec <postgresql container> rm -f /tmp/app.dump
+```
+
+The container is `postgresql-*` in `docker ps`; the database and role names are `DB_DATABASE` and `DB_USERNAME` in the site's `.env`. Without `--role` the tables belong to `postgres` and the app gets "permission denied".
+
 Then:
-- If the app runs versioned migrations on start, make sure the restored schema matches the latest migration, or record it as the baseline. Never run `db:push` against the restored copy.
+- If the app runs versioned migrations on start, make sure the restored schema matches the latest migration, or record it as the baseline. Never run `db:push` against the restored copy. With Drizzle, a database made by `db:push` has no `drizzle.__drizzle_migrations` table: generate migration `0000` from the schema as Replit ran it, and on start, when `users` exists but that table does not, insert one row for `0000` (its SQL file's sha256 and the journal's `when`) before calling the migrator. Only the newer migrations then run.
 - Reset sequences if you copied rows with explicit ids.
 - Recreate any extensions the source used.
 

@@ -9,7 +9,7 @@
 - App Storage credentials come from a helper that only runs inside Replit, so file export runs in the Replit Shell.
 - Replit Auth signs users in with their Replit accounts and is supported on Replit's own addresses and custom domains of published Replit apps. Plan a replacement.
 - Replit AI integrations work without your own key only on Replit.
-- `REPLIT_DOMAINS` and `REPL_ID` don't exist on xCloud. Code that reads them fails quietly or builds wrong URLs.
+- `REPLIT_DOMAINS` and `REPL_ID` don't exist on xCloud. Code that reads them fails quietly or builds wrong URLs. Replit's generated `server/replitAuth.ts` throws at import when `REPLIT_DOMAINS` is unset, so the app crashes on start even with another sign-in: move that check inside its setup function.
 - Replit-generated apps often hard-code a starter admin account or seed password. Don't carry it across.
 - Health routes in single-page apps often return the HTML page with 200 for every path.
 
@@ -33,6 +33,7 @@
 - A copied client secret can be stale. Google answers `invalid_client`; create a new secret.
 - Keep the Replit redirect URI until Replit is retired, so a rollback still signs people in.
 - Old sessions don't carry over; users sign in once more.
+- Keep the user ids. A replacement sign-in that puts the same shape in the session as Replit Auth (`req.user.claims.sub` = the existing id) leaves every route unchanged. Do not let a visitor claim an existing account by typing its email: verify the email (a code or link), or have the owner set the first password.
 
 **Database**
 - `@neondatabase/serverless` needs a Neon endpoint. Use `pg` for Postgres on your server.

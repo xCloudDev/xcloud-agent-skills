@@ -23,6 +23,8 @@ Fits: plain Node apps (Express, Next.js, Vite + Express) with no system packages
 Watch out:
 - Node is installed per server, shared by every Node site on it. Check the version the app needs (`modules` in `.replit`, `engines` in `package.json`).
 - Start command and port come from xCloud's build settings; the app must read `PORT`.
+- Create the site with `site_database_engine: postgresql`. The managed PostgreSQL (a recent major, 17 when tested; restoring Replit's 16 into it works) runs in a Docker container listening on `127.0.0.1` only; the site's `DATABASE_URL` points there.
+- A private repository added through a deploy key is not inspected: pass `site_type: nodejs`, the build command and the start command (`.replit` `[deployment]` has them).
 
 ## Choosing
 

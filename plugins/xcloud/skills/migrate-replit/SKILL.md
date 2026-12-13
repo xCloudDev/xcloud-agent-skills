@@ -49,7 +49,7 @@ startup banner, once.
 
 | Script (`${CLAUDE_PLUGIN_ROOT}/skills/migrate-replit/scripts/`) | Where it runs | What it does |
 |---|---|---|
-| `replit-scan.sh [--strict] <repo>` | Any machine with the code | Lists every Replit-only piece (file and line, never values); `--strict` fails CI while any remain |
+| `replit-scan.sh [--strict] <repo>` | Any machine with the code | Lists every Replit-only piece (file and line, never values); `--strict` fails while any remain, so use it in CI only after the Replit fallback is removed (Phase 9) |
 | `export-app-storage.mjs --bucket <id> --out <new dir> [--dry-run]` | The Replit Shell of the same app | Copies every App Storage object with a manifest (size, md5, metadata); read-only on the bucket |
 | `verify-manifest.mjs --manifest <file> --dir <storage root>` | The xCloud server | Checks the new storage against that manifest |
 | `check-live.sh https://<address> [health] [ready]` | Anywhere | HTTPS, homepage, JSON health and readiness, and that unknown API paths do not answer with the app's page |
@@ -135,7 +135,7 @@ start: AutoSign.ai's production held almost nothing.
 |---|---|---|
 | Runs | Your Dockerfile and compose file, Postgres as a private service | xCloud builds and runs the Node app; the database is the server's managed PostgreSQL |
 | Fits | System packages (PDF, image, OCR tools), several processes, a pinned runtime | Plain Node apps with nothing beyond `npm install` |
-| Create with | `git.compose-scan`, then `servers.sites.git.docker` | `servers.sites.git.auto`; `servers.postgresql.install` for the database |
+| Create with | `git.compose-scan`, then `servers.sites.git.docker` | `servers.postgresql.install`, then `servers.sites.git.auto` with `site_database_engine: postgresql` (a database of its own, `DATABASE_URL` in the site's `.env`) |
 | Backups | Docker backups: volumes (the database included), compose file, `.env`; the app stops briefly | Site backups include the PostgreSQL database |
 | Zero-downtime deploys | Release Mode for a compose file with one web port (`xcloud:deploy`) | Release Mode for Node sites |
 | Node version | Pinned in the Dockerfile | One default per server, shared by its Node sites |
@@ -145,8 +145,11 @@ templates: `reference/setup-paths.md`.
 
 ## Phase 3: Replace the Replit-only pieces
 
-Full list: `reference/replit-replacements.md`. On a branch, with CI and
-`replit-scan.sh --strict`:
+Full list: `reference/replit-replacements.md`. On a branch, with CI. The
+scanner still lists code you kept for the Replit fallback (it cannot tell
+guarded code from unguarded code): check that each remaining finding runs only
+when its setting says Replit. Turn on `--strict` once the fallback is removed.
+
 
 - **App Storage:** the code gets credentials from Replit's local helper at
   `127.0.0.1:1106`, which does not exist elsewhere. Use storage you own (a

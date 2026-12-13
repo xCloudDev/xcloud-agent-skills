@@ -24,7 +24,7 @@ Always start with `search` (plain words), follow its `guidance` in order, then `
 | Check the repo | "analyse a git repository" | `git.detect`; no Replit type, Replit apps detect as Node. |
 | Check the Compose port | "compose scan" | `git.compose-scan`. Never guess the port. |
 | Create staging | "deploy docker compose app from git" or "deploy a Node app from GitHub" | `servers.sites.git.docker` or `servers.sites.git.auto`, dry run first. |
-| Managed PostgreSQL (native path) | "install postgresql on a server" | `servers.postgresql.install`, then a database for the app. |
+| Managed PostgreSQL (native path) | "install postgresql on a server" | `servers.postgresql.install` (poll `servers.postgresql.show` until `ready`), then create the site with `site_database_engine: postgresql`: xCloud makes the database and its own role and writes `DATABASE_URL` and `DB_*` into the site's `.env`. |
 | Staging hostname | "suggest staging hostname" | `servers.staging-hostname.suggest` |
 | Environment | "change a site's environment" | `env_file_content` at create; later `sites.deploy-config.update`. Saving restarts the site. |
 | Allow another dot-path | "allowed dot paths docker" | `docker.allowed_dot_paths`; `/.well-known/` is always served. |
