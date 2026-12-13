@@ -27,13 +27,13 @@ To rebuild the same commit on purpose, delete the marker first.
 A plain Compose deploy stops the app, builds and starts again, so visitors get errors during the build.
 
 - **xCloud Release Mode** (Site → Git → "Release mode (zero-downtime deploys)", or through the MCP): works for a compose file with one web service built from the repo plus a database and supporting services. It needs one public web port, the default deploy script, the site's own compose project name (do not set a different `name:`), a Git site on an Nginx server, and it is turned on after the site exists. The current version keeps serving until the new one is healthy.
-- **Your own rollout:** build while the old app serves, start the new app beside it, wait for its readiness check, then drain and stop the old one. AutoSign.ai used a small HAProxy service that owns the port and routes only to ready app containers.
+- **Your own rollout:** build while the old app serves, start the new app beside it, wait for its readiness check, then drain and stop the old one. One real move used a small HAProxy service that owns the port and routes only to ready app containers.
 
 Either way, keep migrations backward-compatible with the previous release, because both run for a few seconds.
 
 ## Coming back after a reboot
 
-Servers reboot for security updates. `restart: unless-stopped` is not always enough: on AutoSign.ai's server, a reboot stopped the proxy container before Docker's own shutdown reached it, and Docker didn't start it again at boot. The site stayed down until the next deploy.
+Servers reboot for security updates. `restart: unless-stopped` is not always enough: on one production server, a reboot stopped the proxy container before Docker's own shutdown reached it, and Docker didn't start it again at boot. The site stayed down until the next deploy.
 
 - Health checks on every service and short `depends_on` chains.
 - A keepalive: a systemd timer that runs a minute after boot and every minute after, and starts any stopped container of the project whose restart policy says it should run. It never builds, recreates or removes anything, and it waits while a deploy holds the deploy lock.

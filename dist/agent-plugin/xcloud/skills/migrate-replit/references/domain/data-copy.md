@@ -4,7 +4,7 @@ Copy from the **production** database and the storage your **published** app use
 
 ## 0. Decide whether to copy at all  🟡 Owner's decision
 
-Count first (step 1). If production holds no real users or records, start fresh: create the schema with migrations and the app's default seed data. AutoSign.ai did this: production held only a built-in starter admin account, the default text templates unchanged, anonymous trials that would expire anyway, and no stored files. Starting fresh was simpler and safer than importing a starter account.
+Count first (step 1). If production holds no real users or records, start fresh: create the schema with migrations and the app's default seed data. One real move did this: production held only a built-in starter admin account, the default text templates unchanged, anonymous trials that would expire anyway, and no stored files. Starting fresh was simpler and safer than importing a starter account.
 
 ## 1. Before numbers
 
