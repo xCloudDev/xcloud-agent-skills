@@ -1,0 +1,6 @@
+{
+  "name": "replit-fixture",
+  "scripts": { "build": "vite build", "start": "node dist/index.js", "db:push": "drizzle-kit push" },
+  "dependencies": { "@neondatabase/serverless": "^0.10.4", "@replit/object-storage": "^1.0.0" },
+  "devDependencies": { "@replit/vite-plugin-runtime-error-modal": "^0.0.3" }
+}

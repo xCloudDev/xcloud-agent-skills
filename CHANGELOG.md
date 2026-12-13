@@ -7,7 +7,9 @@ All notable changes to the xCloud Public API skill are documented in this file.
 ## [4.7.0] - 2026-12-12
 
 - **New skill: `xcloud:migrate-lovable`.** Moves a live Lovable app and its Lovable Cloud / Supabase backend to the customer's xCloud server: inventory, self-hosted Supabase or plain Postgres, staging, data copy with grants, users' logins and files, keys, Google sign-in and email, the DNS switch with a rollback, and removing Lovable. It reads the old app with the Lovable MCP and builds the new one with the xCloud MCP. Based on M Asif Rahman's [Lovable-to-xCloud skill](https://github.com/Asif2BD/Lovable-to-xCloud-Skill) (MIT), checked against xCloud's code: `/.well-known/` is always served on Docker sites, Docker backups include database volumes, and the one-click Supabase has no Google-provider or OAuth-server settings.
-- `xcloud:deploy` now hands a live Lovable app with data to `xcloud:migrate-lovable`.
+- **New skill: `xcloud:migrate-replit`.** Moves a live Replit app to xCloud: inventory, replacing Replit-only pieces (App Storage helper, Replit Auth, `REPLIT_*` variables, the Neon driver, `db:push`, `.replit` run settings, Replit AI integrations), Docker Compose or native Node with managed PostgreSQL, staging, the database and App Storage copy, keys and sign-in, the DNS switch with both rollbacks, and retiring Replit. Ships four helper scripts with their offline tests: `replit-scan.sh`, `export-app-storage.mjs`, `verify-manifest.mjs` and `check-live.sh`. Based on M Asif Rahman's [Replit-to-xCloud skill](https://github.com/Asif2BD/Replit-to-xCloud-Migration-Skill) (MIT), checked against xCloud's code: `/.well-known/` is always served, Release Mode for a compose file needs one web port, the default deploy script and the site's own compose project name.
+- `xcloud:deploy` now hands a live Lovable or Replit app with data to the migration skills.
+- Both distributions now ship a skill's own helper scripts beside the shared wrapper.
 
 ## [4.6.3] - 2026-11-25
 

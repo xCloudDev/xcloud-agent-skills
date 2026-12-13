@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parents[2]
 SOURCE = ROOT / "plugins" / "xcloud"
 OUT = ROOT / "dist" / "agent-plugin" / "xcloud"
 AREAS = (
-    "deploy", "migrate-lovable", "troubleshoot", "performance", "servers", "sites", "wordpress", "ssl", "billing", "account",
+    "deploy", "migrate-lovable", "migrate-replit", "troubleshoot", "performance", "servers", "sites", "wordpress", "ssl", "billing", "account",
 )
 SHARED_REFERENCES = ("auth.md", "conventions.md", "mcp.md", "capability-map.md")
 PLUGIN_SCHEMA = "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json"
@@ -91,6 +91,8 @@ def portable_text(text: str, domain_files: set[str], area: str) -> str:
         "${CLAUDE_PLUGIN_ROOT}/scripts/xcloud.sh",
         "$SKILL_ROOT/scripts/xcloud.sh",
     )
+    # A skill's own helper scripts sit beside the wrapper in the portable skill.
+    text = re.sub(r"\$\{CLAUDE_PLUGIN_ROOT\}/skills/[a-z-]+/scripts/", "$SKILL_ROOT/scripts/", text)
 
     for filename in SHARED_REFERENCES:
         text = re.sub(
@@ -247,6 +249,14 @@ def main() -> None:
         wrapper_path = scripts / "xcloud.sh"
         wrapper_path.write_text(wrapper)
         wrapper_path.chmod(0o755)
+
+        # A skill's own helper scripts (e.g. migrate-replit) ship unchanged beside the wrapper.
+        source_scripts = source_skill / "scripts"
+        if source_scripts.is_dir():
+            for script in sorted(source_scripts.iterdir()):
+                if script.name == "xcloud.sh" or not script.is_file():
+                    continue
+                shutil.copy2(script, scripts / script.name)
 
     print(f"Built Agent Plugins package at {OUT}")
 

@@ -166,6 +166,12 @@ jobs:
           bash plugins/xcloud/scripts/tests/wrapper-test.sh
           bash plugins/xcloud/scripts/tests/hardening-test.sh
 
+      - name: Migration helper scripts (offline)
+        run: |
+          set -euo pipefail
+          for f in plugins/xcloud/skills/*/scripts/*.mjs plugins/xcloud/skills/*/tests/*.mjs; do node --check "$f"; done
+          bash plugins/xcloud/skills/migrate-replit/tests/scripts-test.sh
+
       - name: Script safety patterns
         run: |
           set -euo pipefail

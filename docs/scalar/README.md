@@ -1,6 +1,6 @@
 # Scalar landing page
 
-A [Scalar](https://github.com/scalar/scalar) guide for all ten xCloud agent
+A [Scalar](https://github.com/scalar/scalar) guide for all eleven xCloud agent
 capabilities: `xcloud:wordpress`, `xcloud:troubleshoot`, `xcloud:performance`,
 `xcloud:sites`, `xcloud:ssl`, `xcloud:deploy`, `xcloud:servers`, `xcloud:billing`
 and `xcloud:account`.
@@ -66,7 +66,7 @@ app's deployment process. The app's Blade view rewrites `app.xcloud.host` to the
 request host so the API/MCP links resolve on the current deployment.
 
 After deployment, check that `/agent/skills` displays the plugin's current
-version, all ten capabilities, all installation paths and the GET-only REST
+version, all eleven capabilities, all installation paths and the GET-only REST
 boundary. The source check cannot verify that a production copy was deployed.
 
 ## Static hosting
