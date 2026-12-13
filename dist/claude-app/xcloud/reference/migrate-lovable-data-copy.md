@@ -8,7 +8,7 @@
    ```
    Use a Postgres client at least as new as the source major version. Skip `supabase_*`-owned internals the self-hosted image already creates.
 4. **Grants:** if the restore logged errors about a role that doesn't exist, the grants for `anon`, `authenticated` and `service_role` were dropped. Re-apply the standard Supabase grants, then compare with the source and tighten the tables and functions that were stricter on Lovable. Save the fix and a verify query in your import script so the final sync repeats it.
-5. **Auth:** copy `auth.users` and `auth.identities` (and MFA tables if used). Passwords keep working. Sessions and refresh tokens don't: users sign in once more after cutover.
+5. **Auth:** copy `auth.users` and `auth.identities` (and MFA tables if used), then upsert `profiles` (a signup trigger already made a row for each user). Passwords keep working: the bcrypt hashes are portable. Sessions and refresh tokens don't: users sign in once more after cutover.
 6. **Storage:** copy bucket definitions and `storage.objects`, then the files themselves with the same bucket/path keys. Verify count and total bytes per bucket. Leave rebuildable caches behind.
 7. **Sequences:** after inserts, reset sequences to `max(id)`.
 8. **Scheduled jobs:** recreate them, paused, pointing at the new URLs.

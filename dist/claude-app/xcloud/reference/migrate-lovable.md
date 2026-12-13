@@ -37,6 +37,7 @@ startup banner, once.
 | Lovable MCP tools, read-only inventory queries, the xCloud operations per phase, manual steps | `reference/migrate-lovable-mcp-map.md` |
 | Self-hosted Supabase or plain Postgres: what each keeps and costs | `reference/migrate-lovable-database-paths.md` |
 | Export, restore, grants, users, files, sequences, jobs, final copy | `reference/migrate-lovable-data-copy.md` |
+| TanStack Start template: build a Node server instead of a Cloudflare Worker | `reference/migrate-lovable-tanstack-node-build.md` |
 | The DNS switch and rollback | `reference/migrate-lovable-cutover-checklist.md` |
 | What breaks on the Lovable side, the xCloud side and in the database | `reference/migrate-lovable-gotchas.md` |
 
@@ -158,21 +159,36 @@ the server either way.
 
 1. On the migration branch: remove Lovable-only packages (`lovable-tagger`,
    the editor error reporter), read the Supabase URL and keys from the
-   environment, and keep the Lovable build working.
-2. Create the site the way `xcloud:deploy` does: `git.detect` →
+   environment, stop tracking `.env`, and keep the Lovable build working.
+2. **TanStack Start template:** `git.detect` warns "does not build a Nitro
+   Node server" when `@lovable.dev/vite-tanstack-config` is older than 2.6.0:
+   that build makes a Cloudflare Worker. Apply the recipe in
+   `reference/migrate-lovable-tanstack-node-build.md` on the migration branch and prove the
+   build on the server before you create the site.
+3. Create the site the way `xcloud:deploy` does: `git.detect` →
    `servers.sites.git.auto` with `dry_run: true` → the owner's yes → create,
    on a staging hostname, from the migration branch. xCloud recognises Lovable
    repositories: the standard template builds a static site from `dist/`; the
    TanStack Start template runs as a Node server. Read every `warnings[]`
-   entry.
-3. **`VITE_*` values are built into the JavaScript.** Put them in
+   entry. A private repository reached through a deploy key is **not
+   inspected**: pass `site_type: lovable`, `serving_mode` and the build and
+   start commands yourself, and expect npm as the package manager.
+4. To change the install, build or start command later, use
+   `sites.deploy-config.update`. `sites.git.update` does not change them.
+5. **`VITE_*` values are built into the JavaScript.** Put them in
    `env_file_content` before the first build; after changing one, redeploy
    (`sites.git.deploy`), or the old value keeps serving.
-4. `/.well-known/...` is always served. Any other dot-path the app needs on a
+6. When the front end and Supabase share a server, point the server-side
+   `SUPABASE_URL` at `http://127.0.0.1:<kong port>` (the Supabase site's
+   `.supabase-kong-http-port`) and keep `VITE_SUPABASE_URL` on the public
+   address: server-side auth checks then never depend on DNS or the
+   certificate.
+7. `/.well-known/...` is always served. Any other dot-path the app needs on a
    Docker site (for example `/.vite/`) must be listed in
    `docker.allowed_dot_paths` (`sites.deploy-config.update`).
 
-**Check:** the staging app loads and talks to the staging backend.
+**Check:** the staging app loads and talks to the staging backend: sign in as
+a real (copied) user and see that user's rows, then save one change.
 
 ## Phase 5: Copy the data
 
@@ -233,8 +249,9 @@ jobs back on.
 ## Phase 8: After the switch
 
 - **Push-to-deploy** from the default branch once Lovable is retired
-  (`sites.git.update`; see `xcloud:deploy`). A push to any branch can trigger
-  a deploy of the configured branch.
+  (`sites.git.update`; see `xcloud:deploy`). On older xCloud releases a push
+  to any branch redeployed the configured branch: check the site's events
+  after a feature-branch push.
 - **Backups:** turn on Docker backups for the Supabase site (`xcloud:sites` →
   Docker backups). They copy the containers' volumes, including the database,
   with the app stopped briefly. They are file copies, so also keep a nightly
