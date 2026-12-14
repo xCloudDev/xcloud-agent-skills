@@ -4,6 +4,8 @@ All notable changes to the xCloud Public API skill are documented in this file.
 
 ## [Unreleased]
 
+- New guide for people: [Move a Replit app to xCloud](docs/move-a-replit-app.md). One section per change a Replit Agent app needs (Replit Auth, App Storage, the Neon driver, `db:push`, port 5000, `REPLIT_*` settings), with the code before and after. xCloud's Deploy via Git links each detected part to its section.
+
 ## [4.7.1] - 2026-12-13
 
 - `xcloud:migrate-replit` no longer names the customer app it was written from; its examples now say "one real move".

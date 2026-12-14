@@ -13,7 +13,7 @@ Deploy a Git repository, launch a Docker app, create a WordPress site, check you
 
 Built by [xCloud](https://xcloud.host). Works with **OpenClaw, Claude Code and other compatible repository/skill-capable agents** through the xCloud MCP server or the bundled REST wrapper. The agent needs an authorized xCloud connection; installing these instructions alone does not grant infrastructure access.
 
-[Dashboard](https://app.xcloud.host) · [MCP documentation](https://app.xcloud.host/mcp/docs) · [API reference](https://app.xcloud.host/api/v1/docs) · [Installation guide](https://github.com/xCloudDev/xcloud-agent-skills/blob/main/docs/SKILLS-GUIDE.md) · [User guide](https://github.com/xCloudDev/xcloud-agent-skills/blob/main/docs/USER_GUIDE.md)
+[Dashboard](https://app.xcloud.host) · [MCP documentation](https://app.xcloud.host/mcp/docs) · [API reference](https://app.xcloud.host/api/v1/docs) · [Installation guide](https://github.com/xCloudDev/xcloud-agent-skills/blob/main/docs/SKILLS-GUIDE.md) · [User guide](https://github.com/xCloudDev/xcloud-agent-skills/blob/main/docs/USER_GUIDE.md) · [Move a Replit app](https://github.com/xCloudDev/xcloud-agent-skills/blob/main/docs/move-a-replit-app.md)
 
 ## New in this release: diagnosis and accurate capability boundaries
 
