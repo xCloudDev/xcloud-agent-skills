@@ -5,8 +5,7 @@
 
 
 Owns moving a **running Lovable app and its data** to xCloud without losing
-users. Written from real migrations by M Asif Rahman
-([original skill](https://github.com/Asif2BD/Lovable-to-xCloud-Skill), MIT).
+users. Written from real migrations by M Asif Rahman (MIT).
 Read the shared layer first for auth, conventions, and the MCP rules:
 
 - `reference/auth.md`

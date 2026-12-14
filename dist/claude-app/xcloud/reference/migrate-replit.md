@@ -6,8 +6,7 @@
 
 Owns moving a **running Replit app and its data** to xCloud without losing
 users. Written from a real move of a production app (November 2026) by M Asif Rahman
-([original skill](https://github.com/Asif2BD/Replit-to-xCloud-Migration-Skill),
-MIT). Read the shared layer first for auth, conventions, and the MCP rules:
+(MIT). Read the shared layer first for auth, conventions, and the MCP rules:
 
 - `reference/auth.md`
 - `reference/conventions.md` — including **Proactive mode**
