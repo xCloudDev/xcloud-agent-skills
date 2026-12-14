@@ -4,6 +4,11 @@ All notable changes to the xCloud Public API skill are documented in this file.
 
 ## [Unreleased]
 
+## [4.7.2] - 2026-12-14
+
+- `xcloud:migrate-lovable`: the final copy at cutover no longer drops the database on self-hosted Supabase. Dropping it removed Supabase's own `auth` and `storage` setup, so a restore that passed on staging could fail at the switch. The step now offers a data-only reload or a fresh-volume restart, and the cutover checklist says the same. From M Asif Rahman's original skill.
+- Both migration skills credit M Asif Rahman without linking his original repositories, which are private.
+
 ## [4.7.1] - 2026-12-13
 
 - `xcloud:migrate-replit` no longer names the customer app it was written from; its examples now say "one real move".
