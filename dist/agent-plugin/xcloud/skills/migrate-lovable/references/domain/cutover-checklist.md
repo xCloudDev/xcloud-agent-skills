@@ -9,7 +9,7 @@ Before (owner's yes for the whole switch):
 
 Switch:
 - [ ] Writes paused on Lovable
-- [ ] Final full export and file copy restored over the staged data; counts and recently changed records match
+- [ ] Final full export and file copy restored over the staged data (self-hosted Supabase: app data emptied, not the whole database); counts and recently changed records match
 - [ ] Domain and `www` point at the xCloud sites (`sites.domain.update`; with Cloudflare connected, xCloud writes the records), DNS checked (`sites.dnsCheck`)
 - [ ] SSL issued; `www` redirects to the main domain
 - [ ] Payment webhooks, OAuth redirect URLs and bot webhooks point at the new addresses
